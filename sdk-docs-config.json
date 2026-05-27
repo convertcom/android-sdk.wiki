@@ -1,0 +1,86 @@
+{
+  "Quickstart.md": {
+    "title": "Android Quickstart",
+    "slug": "android-quickstart",
+    "category_uri": "quickstarts",
+    "position": 3,
+    "excerpt": "Get running with the Android SDK in 5 minutes"
+  },
+  "Installation.md": {
+    "title": "Installation",
+    "slug": "android-installation",
+    "category_uri": "sdk-android",
+    "position": 1,
+    "excerpt": "Add the Gradle dependency from Maven Central"
+  },
+  "Initialization.md": {
+    "title": "Initialization",
+    "slug": "android-initialization",
+    "category_uri": "sdk-android",
+    "position": 2,
+    "excerpt": "ConvertSDK.builder(), onReady(), direct-data mode, event subscription"
+  },
+  "Configuration.md": {
+    "title": "Configuration Options",
+    "slug": "android-configuration",
+    "category_uri": "sdk-android",
+    "position": 3,
+    "excerpt": "Full builder option reference"
+  },
+  "ReturnTypes.md": {
+    "title": "Return Types & Models",
+    "slug": "android-return-types",
+    "category_uri": "sdk-android",
+    "position": 4,
+    "excerpt": "Kotlin data classes, enums, and feature-variable accessors"
+  },
+  "CodeExamples.md": {
+    "title": "Code Examples",
+    "slug": "android-code-examples",
+    "category_uri": "sdk-android",
+    "position": 5,
+    "excerpt": "Complete Kotlin and Java examples for all SDK methods"
+  },
+  "OfflineBehavior.md": {
+    "title": "Offline Behavior",
+    "slug": "android-offline-behavior",
+    "category_uri": "sdk-android",
+    "position": 6,
+    "excerpt": "SQLite event queue, WorkManager retry, network-aware flush"
+  },
+  "TrackingControl.md": {
+    "title": "Tracking Control",
+    "slug": "android-tracking-control",
+    "category_uri": "sdk-android",
+    "position": 7,
+    "excerpt": "Consent: SDK-level toggle and per-call tracking override"
+  },
+  "DataSafety.md": {
+    "title": "Google Play Data Safety",
+    "slug": "android-data-safety",
+    "category_uri": "sdk-android",
+    "position": 8,
+    "excerpt": "Data Safety form mapping for the data the SDK generates"
+  },
+  "JavaInterop.md": {
+    "title": "Java Interop",
+    "slug": "android-java-interop",
+    "category_uri": "sdk-android",
+    "position": 9,
+    "excerpt": "Using the SDK from Java: overloads, static factory, SAM callbacks"
+  },
+  "Testing.md": {
+    "title": "Testing",
+    "slug": "android-testing",
+    "category_uri": "sdk-android",
+    "position": 10,
+    "excerpt": "Robolectric unit tests, direct-data mode, log capture"
+  },
+  "Changelog.md": {
+    "title": "Changelog",
+    "slug": "android-changelog",
+    "category_uri": "sdk-android",
+    "position": 11,
+    "excerpt": "Release history"
+  }
+}
