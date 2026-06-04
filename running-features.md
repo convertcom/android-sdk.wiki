@@ -8,11 +8,6 @@ Returns a single feature's status and variable values for the current visitor.
 
 ```kotlin Kotlin
 val feature = ctx.runFeature("feature-key")
-
-// With targeting inputs — set them on the context first, then run:
-ctx.setLocationProperties(mapOf("url" to "/settings"))
-ctx.setAttributes(mapOf("role" to "admin"))
-val targeted = ctx.runFeature("feature-key")
 ```
 
 **Parameters:**
@@ -30,11 +25,6 @@ Returns all features with their status and variable values for the current visit
 
 ```kotlin Kotlin
 val features = ctx.runFeatures()
-
-// With targeting inputs set on the context first:
-ctx.setLocationProperties(mapOf("url" to "/dashboard"))
-ctx.setAttributes(mapOf("tier" to "premium"))
-val targeted = ctx.runFeatures()
 ```
 
 **Parameters:**
@@ -62,17 +52,17 @@ End-to-end flow: initialize the SDK, create a user context, run a feature, and c
 
 ```kotlin Kotlin
 import com.convert.sdk.android.ConvertSDK
+import com.convert.sdk.android.getString
 
 val sdk = ConvertSDK.builder(applicationContext)
     .sdkKey("YOUR_SDK_KEY")
     .build()
 
 sdk.onReady {
-    val ctx = sdk.createContext("user-unique-id")
-    val feature = ctx.runFeature("feature-key")
-
+    val context = sdk.createContext("user-unique-id")
+    val feature = context.runFeature("feature-key")
     if (feature?.enabled == true) {
-        // feature.variables holds the resolved variable values
+        val ctaColor = feature.getString("ctaColor") ?: "#0066ff"
     }
 }
 ```

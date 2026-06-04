@@ -6,9 +6,11 @@ A persistent DataStore solves this by saving bucketing decisions to durable stor
 
 Persistence also enables cross-request conversion attribution in PHP. For example, a visitor bucketed on page 1 can have a purchase tracked on page 3 and the SDK will correctly link the conversion to the original variation.
 
+> **Android:** the Android SDK persists sticky bucketing decisions and visitor state automatically in app-private storage (`SharedPreferences` plus on-disk config/event files) — there is no DataStore interface to implement. The rest of this guide applies to the JavaScript and PHP SDKs.
+
 ## The DataStore Interface
 
-Both SDKs expect a DataStore with two methods:
+The JavaScript and PHP SDKs expect a DataStore with two methods:
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
@@ -18,6 +20,24 @@ Both SDKs expect a DataStore with two methods:
 In the JavaScript SDK, you pass any object implementing these two methods via the `dataStore` configuration option.
 
 In the PHP SDK, the DataStore defaults to the PSR-16 `CacheInterface` provided via the `cache` option. This cache serves a dual purpose: it stores both the fetched project configuration (with a TTL controlled by `dataRefreshInterval`) and visitor bucketing data. You can optionally pass a separate `dataStore` to decouple visitor data from config caching.
+
+## Implementing a Custom DataStore
+
+The JavaScript example above uses an in-memory object for illustration. In production, replace the backing store with Redis, a database, or any persistent layer appropriate for your environment. For Cloudflare Workers, use the `KVDataStore` from `@convertcom/js-sdk-cloudflare`.
+
+The PHP example uses Symfony's Redis adapter wrapped in a PSR-16 interface. Any PSR-16 implementation works -- Memcached, filesystem, database, or a custom adapter.
+
+### Using Memcached (PHP)
+
+### Separating Config Cache from Visitor Store (PHP)
+
+If you need a different storage backend for visitor data than for config caching, pass the `dataStore` option separately:
+
+When `dataStore` is provided, it takes precedence over `cache` for visitor data.
+
+## Configuring the DataStore at Initialization
+
+Pass the DataStore when creating the SDK instance:
 
 ## Visitor ID Continuity (PHP)
 

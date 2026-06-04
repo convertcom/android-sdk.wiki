@@ -9,10 +9,9 @@ Once bucketed, the returned `BucketedVariation` object tells you which variation
 Evaluate a single experience by its unique key. Returns the bucketed variation if the visitor qualifies, or `null`/`undefined` if they do not.
 
 ```kotlin Kotlin
-// Run by key.
 val variation = ctx.runExperience("experience-key")
 
-// With targeting inputs — set them on the context first, then run:
+// Targeting input is set on the context first, then the experience is run:
 ctx.setLocationProperties(mapOf("url" to "/"))
 ctx.setAttributes(mapOf("country" to "US"))
 val targeted = ctx.runExperience("experience-key")
@@ -34,10 +33,8 @@ Loop through every active experience in the project, evaluate targeting rules fo
 ```kotlin Kotlin
 val variations = ctx.runExperiences()
 
-// With targeting inputs set on the context first:
-ctx.setLocationProperties(mapOf("url" to "/pricing"))
-ctx.setAttributes(mapOf("plan" to "pro"))
-val targeted = ctx.runExperiences(enableTracking = true)
+// Evaluate without reporting the bucketing events:
+val untracked = ctx.runExperiences(enableTracking = false)
 ```
 
 **Parameters:**
@@ -86,11 +83,12 @@ val sdk = ConvertSDK.builder(applicationContext)
     .build()
 
 sdk.onReady {
-    val ctx = sdk.createContext("user-unique-id")
-    val variation = ctx.runExperience("experience-key")
-    if (variation != null) {
-        // variation.experienceKey -> "experience-key"
-        // variation.key           -> e.g. "variation-1"
+    val context = sdk.createContext("user-unique-id")
+    val variation = context.runExperience("experience-key")
+    when (variation?.key) {
+        "control" -> renderControl()
+        "treatment" -> renderTreatment()
+        null -> renderControl() // not ready / not bucketed / experience absent
     }
 }
 ```

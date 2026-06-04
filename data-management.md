@@ -205,7 +205,15 @@ The backend audience schema (`AudienceTypeEnum`, and the [Convert Management API
 
 ### How the Three Types Surface in the Serving Config
 
-The SDK does **not** see all three types as audiences — the serving config surfaces only two, `permanent` and `transient`.
+The SDK does **not** see all three types as audiences. The serving config's `ConfigAudienceTypes` enum declares only two values:
+
+```kotlin Kotlin
+// com.convert.sdk.core.model.generated.ConfigAudienceTypes
+enum class ConfigAudienceTypes(val value: String) {
+    PERMANENT("permanent"),
+    TRANSIENT("transient");
+}
+```
 
 That is because `segmentation` audiences are resolved server-side into a separate entity — `ConfigSegment` (see [Data Model](https://github.com/convertcom/android-sdk/wiki/data-model) → "ConfigSegment"). A single authored `segmentation` audience becomes:
 
@@ -216,7 +224,9 @@ Segment membership persistence in Fullstack projects depends entirely on the [Da
 
 ### The Cadence Filter in DataManager
 
-When `getBucketing` invokes `matchRulesByField`, the DataManager filters the audience list before handing it to the `RuleManager`. The rule is simple:
+When `getBucketing` invokes `matchRulesByField`, the DataManager filters the audience list before handing it to the `RuleManager`:
+
+The rule is simple:
 
 - **Visitor already bucketed into this experience AND audience is `permanent`** → skip that audience. Its first-match decision stands.
 - **Everything else** (`transient` audiences, or `permanent` audiences on a not-yet-bucketed visitor) → evaluate its rules again now.

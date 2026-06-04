@@ -5,14 +5,9 @@ A `Context` ties all SDK actions to a specific visitor. A unique visitor ID is r
 ## Creating a User Context
 
 ```kotlin Kotlin
-// First arg: the visitor's unique id. Second (optional): initial visitor
-// attributes used for audience and segment evaluation.
-val ctx = sdk.createContext(
+val context = sdk.createContext(
     visitorId = "user-unique-id",
-    attributes = mapOf(
-        "country" to "US",
-        "language" to "en",
-    ),
+    attributes = mapOf("country" to "US", "language" to "en"),
 )
 ```
 
@@ -33,10 +28,10 @@ Every context method that runs experiences or features accepts an optional attri
 | `experienceKeys` | string[] | Limit feature evaluation to specific experiences only |
 
 ```kotlin Kotlin
-// Targeting inputs are applied to the context, then the experience is run.
+// Targeting input is set on the context, then the experience is run:
 ctx.setLocationProperties(mapOf("url" to "/pricing"))
 ctx.setAttributes(mapOf("plan" to "pro"))
-val variation = ctx.runExperience("experience-key", enableTracking = true)
+val variation = ctx.runExperience("experience-key")
 ```
 
 ## Visitor Properties
@@ -48,22 +43,26 @@ Visitor properties are key-value pairs used in audience evaluation and segment m
 Permanently merges new properties into the visitor's existing properties.
 
 ```kotlin Kotlin
-// setAttributes replaces the context's attribute map (it does not merge).
-// Pass the full set you want, or merge yourself with `old + new`.
-ctx.setAttributes(mapOf(
-    "weather" to "rainy",
-    "plan" to "enterprise",
-))
+// setAttributes replaces the visitor's attributes; combine maps to merge.
+ctx.setAttributes(mapOf("weather" to "rainy", "plan" to "enterprise"))
 ```
 
 ### Inline Update
 
 Visitor properties can also be updated inline when calling any experience or feature method by setting `updateVisitorProperties` to `true` in the attributes:
 
-```kotlin Kotlin
-ctx.setAttributes(mapOf("weather" to "rainy"))
-val variation = ctx.runExperience("experience-key")
-```
+## Custom Segments
+
+Custom segments represent audiences of type `segmentation`. Use `runCustomSegments` to evaluate segment rules against the current visitor context.
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| segmentKeys | string[] | Yes | List of segment keys to evaluate |
+| attributes | object / array | No | Key-value pairs used for segment matching (PHP wraps these under a `ruleData` key) |
+
+In Fullstack projects, segments do not persist unless you provide a [DataStore](https://github.com/convertcom/android-sdk/wiki/persistent-datastore). See the [segments concept](https://github.com/convertcom/android-sdk/wiki/segments) for more detail on how segmentation works.
 
 ## Default Segments
 
@@ -89,3 +88,27 @@ ctx.setDefaultSegments(mapOf(
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | segments | object / array | Yes | Key-value pairs merged with the initial visitor properties |
+
+## Config Entity Lookup
+
+You can look up any entity in the project configuration by its key or numeric ID.
+
+### Get Entity by Key
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| key | string | Yes | Entity key |
+| entityType | EntityType / string | Yes | One of: `AUDIENCE`, `LOCATION`, `SEGMENT`, `FEATURE`, `GOAL`, `EXPERIENCE`, `VARIATION` |
+
+### Get Entity by ID
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| id | number / string | Yes | Entity numeric ID (PHP passes it as a string) |
+| entityType | EntityType / string | Yes | Same values as `getConfigEntity` above |
+
+Both methods return the matching entity object (or array in PHP), or `null` if not found.
