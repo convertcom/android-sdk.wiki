@@ -70,42 +70,6 @@ Refer to the API Reference for the full schema, optional fields, and response co
 
 A minimal bucketing event posted with the required User-Agent:
 
-```kotlin Kotlin (OkHttp)
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
-
-val payload = """
-    {
-      "accountId": "$accountId",
-      "projectId": "$projectId",
-      "visitors": [
-        {
-          "visitorId": "$visitorId",
-          "events": [
-            {
-              "eventType": "bucketing",
-              "data": { "experienceId": "$experienceId", "variationId": "$variationId" }
-            }
-          ]
-        }
-      ]
-    }
-""".trimIndent().toRequestBody("application/json".toMediaType())
-
-val request = Request.Builder()
-    .url("https://metrics.convertexperiments.com/v1/track/$sdkKey")
-    .header("User-Agent", "ConvertAgent/1.0") // required — see above
-    .header("Authorization", "Bearer $sdkKeySecret")
-    .post(payload)
-    .build()
-
-OkHttpClient().newCall(request).execute().use { response ->
-    // inspect response.code if you need delivery confirmation
-}
-```
-
 ```bash curl
 curl -X POST "https://metrics.convertexperiments.com/v1/track/${SDK_KEY}" \
   -H "Content-Type: application/json" \
