@@ -44,7 +44,7 @@ Only these properties are included in Convert Reports: `browser`, `devices`, `so
 
 Custom segments use rule-based matching against visitor attributes.
 
-> The Android SDK reports segments via `setDefaultSegments` / `setCustomSegments`; rule-based `runCustomSegments` evaluation is not part of its public API.
+> The Android and iOS SDKs report segments via `setDefaultSegments` / `setCustomSegments`; rule-based `runCustomSegments` evaluation is not part of their public API.
 
 ## Under the Hood: How Segments Are Evaluated
 
