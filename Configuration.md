@@ -38,7 +38,7 @@ val sdk = ConvertSDK.builder(applicationContext)
 The builder also exposes parity setters that exist so the full JS `Config` surface is reachable from Android. Set them only when matching specific JS-SDK behavior:
 
 - `rulesComparisonProcessor(value)` — the rule-engine comparison-processor identifier (`rules.comparisonProcessor` in the JS SDK).
-- `networkSource(value)` — the platform `network.source` identifier appended to tracking payloads (e.g. `"android"`).
+- `networkSource(value)` — the platform `network.source` identifier appended to tracking payloads. Defaults to `"android-sdk"`; set it only to override (e.g. `networkSource("android-sdk")`). The `-sdk` suffix matches the tracking server's source whitelist and self-documents the integration in server logs.
 - `mapper(value)` — an opaque consumer-supplied object reserved for JS-SDK response-mapping parity.
 
 ## Notes on key options
