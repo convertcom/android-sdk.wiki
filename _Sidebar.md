@@ -38,6 +38,9 @@
 - [Visitor Context](https://github.com/convertcom/android-sdk/wiki/visitor-context)
 - [Persistent DataStore](https://github.com/convertcom/android-sdk/wiki/persistent-datastore)
 - [Troubleshooting](https://github.com/convertcom/android-sdk/wiki/troubleshooting)
+- [Direct Tracking Endpoint](https://github.com/convertcom/android-sdk/wiki/direct-tracking-endpoint)
+- [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview)
+- [Mutually Exclusive Experiments](https://github.com/convertcom/android-sdk/wiki/mutual-exclusion)
 
 **Contributing**
 
