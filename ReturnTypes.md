@@ -124,10 +124,26 @@ ctx.trackConversion(
 ## `LogLevel`
 
 ```kotlin
-public enum class LogLevel { ERROR, WARN, INFO, DEBUG, TRACE }
+public enum class LogLevel { ERROR, WARN, INFO, DEBUG, TRACE, SILENT }
 ```
 
-Passed to `Builder.logLevel(...)`. The default is `ERROR`. See [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration).
+Passed to `Builder.logLevel(...)` as an inclusive floor — `INFO` emits error/warn/info and drops debug; `SILENT` drops everything. The default is `DEBUG`, so set an explicit level for production builds. See [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration).
+
+## `PreviewParam`
+
+The one preview type your app calls directly. It parses the value of a `convert_preview` deep-link query parameter into the `(experienceId, variationId)` pair that `ConvertContext.setPreview(...)` takes:
+
+```kotlin
+import com.convert.sdk.core.preview.PreviewParam
+
+val parsed: Pair<String, String>? = PreviewParam.parse("12345.67890")
+// parsed?.first  == "12345"  (experienceId)
+// parsed?.second == "67890"  (variationId)
+```
+
+Both segments must be non-empty and numeric-only, split on a single dot. Anything else — a missing dot, an extra dot, an empty or non-numeric segment — returns `null`. It is a pure function: it never throws, logs, or performs I/O, so guarding on `null` and falling through to normal behavior is the whole error path. `parse` is `@JvmStatic`, so Java callers reach it as `PreviewParam.parse(raw)`.
+
+The forced decision itself is produced internally by `PreviewDecision`, which returns the same `Variation` shape as a normal decision with `bucketingAllocation = null` (no hash was computed). You do not call it — `runExperience` consults it for you once a preview is set. See the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide and [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation).
 
 ## `SystemEvents`
 

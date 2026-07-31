@@ -4,7 +4,7 @@ This directory is the **published, public wiki** for the Android SDK. It contain
 
 ## Shared Docs vs Android-Specific Docs
 
-- **Shared docs** (lowercase-hyphenated filenames, e.g. `rule-evaluation.md`, `data-management.md`, `segments.md`, `bucketing-algorithm.md`, and everything listed under "Core Concepts (Shared)" / "How-To Guides (Shared)" in `AI_Index.md`) — **Do not edit these files here.** They are the cross-SDK concept docs whose canonical source lives in a private backend repo (path within that repo: `public/js/tracking/full-stack-docs/`, with `concepts/` and `guides/` subdirs). The same files appear in the JavaScript and PHP SDK wikis. Any edit made here will be overwritten when the backend sync is run against this wiki.
+- **Shared docs** (lowercase-hyphenated filenames, e.g. `rule-evaluation.md`, `data-management.md`, `segments.md`, `bucketing-algorithm.md`, `qa-and-preview.md`, `mutual-exclusion.md`, and everything listed under "Core Concepts (Shared)" / "How-To Guides (Shared)" in `AI_Index.md`) — **Do not edit these files here.** They are the cross-SDK concept docs whose canonical source lives in a private backend repo (path within that repo: `public/js/tracking/full-stack-docs/`, with `concepts/` and `guides/` subdirs). The same files appear in every Full Stack SDK wiki (JavaScript, PHP, Python, Ruby, Android, iOS). Any edit made here **will** be overwritten the next time the backend sync runs against this wiki — this has already happened at least once, so treat it as a certainty, not a risk.
 
 - **Android-specific docs** (CamelCase filenames, e.g. `Quickstart.md`, `Installation.md`, `Initialization.md`, `Configuration.md`, `ReturnTypes.md`, `CodeExamples.md`, `OfflineBehavior.md`, `TrackingControl.md`, `DataSafety.md`, `JavaInterop.md`, `Testing.md`) — These are Android-only and are edited directly in this wiki.
 
@@ -13,11 +13,13 @@ This directory is the **published, public wiki** for the Android SDK. It contain
 1. Check the filename.
    - Lowercase-hyphenated → shared → edit the canonical source in the backend repo (`public/js/tracking/full-stack-docs/`) instead, never here.
    - CamelCase → Android-specific → edit here.
-2. `AI_Index.md` and this `CLAUDE.md` are wiki-specific and edited here.
+2. `Home.md`, `AI_Index.md`, `_Sidebar.md`, `_Footer.md`, and this `CLAUDE.md` are wiki-specific and edited here. Note the sync **does** additively inject newly-shared pages into `_Sidebar.md`; it never touches `Home.md` or `AI_Index.md`, so a new shared page needs a hand-added entry in both of those.
 
 ## Backend Sync Status
 
-As of this writing the backend sync workflow (`sync-to-wikis.yml`) targets only the JavaScript and PHP SDK wikis; the Android wiki is **not yet** in its target matrix. The shared docs in this wiki were copied from the canonical backend source with their relative links rewritten to this wiki's URLs. When the Android wiki is added to the backend sync, those shared docs will be regenerated and overwritten — so continue to treat them as read-only here.
+The backend sync workflow (`sync-to-wikis.yml`) **includes this wiki** in its target matrix, filtered to `kotlin` and `java` code blocks, and it runs on every push that touches the shared docs. Shared pages here are therefore live generated output, not a one-time copy — they are regenerated and overwritten on every sync, and links are rewritten to this wiki's URLs automatically.
+
+Practical consequence: a shared page in this wiki is **read-only, permanently**. If an Android fact belongs on a shared page (a row in a cross-SDK comparison table, an Android code block), the change goes into the backend source and arrives here on the next sync. Editing it here loses the work silently — the sync reports success and the text is simply gone.
 
 ## Writing Rules for Android-Specific Docs (Public Audience)
 

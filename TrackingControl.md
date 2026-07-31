@@ -1,6 +1,6 @@
 # Tracking Control
 
-Two independent axes control whether the SDK sends outbound tracking events: an **SDK-level toggle** and a **per-call override**. Use them to honor consent without losing your experiment logic — bucketing, rule evaluation, sticky persistence, and goal dedup keep working regardless of the tracking state. Only the network side is silenced.
+Three independent axes control whether the SDK reports anything: an **SDK-level toggle**, a **per-call override**, and an **active preview** on a context. Use the first two to honor consent without losing your experiment logic — bucketing, rule evaluation, sticky persistence, and goal dedup keep working regardless of the tracking state. The third is a QA tool with wider reach: it silences visitor-state persistence as well.
 
 ## SDK-level toggle (dynamic)
 
@@ -39,18 +39,33 @@ val variation = ctx.runExperience("homepage-redesign", enableTracking = false)
 ctx.runExperiences(enableTracking = false)
 ```
 
-When `enableTracking = false`, bucketing, sticky persistence, audience rules, and the internal `bucketing` event still fire — only the outbound network event is skipped.
+When `enableTracking = false`, bucketing, audience rules, and sticky persistence still run — the visitor is bucketed and the decision is stored. Both *reporting* paths are suppressed together: the outbound network event **and** the in-process `bucketing` event. That is deliberate — an observer should not receive a bucketing signal for a call you explicitly asked to be silent.
 
-## How the two axes combine
+## Preview (zero trace)
 
-The SDK-level toggle is an **AND gate** over the per-call flag: an event ships only when **both** are true. A per-call `enableTracking = false` therefore suppresses *this* event regardless of the SDK-level state.
+A context with an active preview reports nothing at all, and this axis reaches further than the other two. While `ConvertContext.setPreview(...)` is in effect on a context:
 
-| SDK-level | Per-call | Event shipped? |
-|---|---|---|
-| `true` | `true` (default) | Yes |
-| `true` | `false` | No |
-| `false` | `true` | No |
-| `false` | `false` | No |
+- no tracking events are enqueued,
+- no in-process `bucketing` or `conversion` events fire,
+- no sticky decision is written,
+- no goal-tracked mark is written (so conversion dedup is not consumed),
+- no segment snapshot is persisted.
+
+That applies to **every** experience and goal on that context, not just the previewed one — other experiences still *decide* normally so the screen renders coherently, they simply leave no trace. A separate, non-preview context on the same `ConvertSDK` is unaffected and tracks as usual.
+
+Preview is one-way for the lifetime of the context it was set on; there is no clear-preview call. See [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation) and the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide.
+
+## How the axes combine
+
+The SDK-level toggle is an **AND gate** over the per-call flag: an event ships only when **both** are true. A per-call `enableTracking = false` therefore suppresses *this* event regardless of the SDK-level state. An active preview overrides both — nothing ships from that context either way.
+
+| SDK-level | Per-call | Preview active? | Event shipped? |
+|---|---|---|---|
+| `true` | `true` (default) | no | Yes |
+| `true` | `false` | no | No |
+| `false` | `true` | no | No |
+| `false` | `false` | no | No |
+| any | any | **yes** | No — and no state is persisted either |
 
 ## Consent scenarios
 

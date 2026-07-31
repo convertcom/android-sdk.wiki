@@ -114,6 +114,52 @@ sdk.setTrackingEnabled(true);
 boolean enabled = sdk.isTrackingEnabled();
 ```
 
+## The one call that needs Kotlin: `setPreview`
+
+Every method above is directly Java-callable. `ConvertContext.setPreview(...)` is the exception: it is a Kotlin `suspend` function, so from Java it appears with a trailing `Continuation` parameter rather than the two-argument form Kotlin sees. Calling it from Java is not practical — wrap it in a tiny Kotlin bridge that your Java code can call with a completion callback:
+
+```kotlin
+// PreviewBridge.kt — Kotlin, called from Java.
+package com.example.convert
+
+import com.convert.sdk.android.ConvertContext
+import com.convert.sdk.core.preview.PreviewParam
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+object PreviewBridge {
+    /**
+     * Parses a raw `convert_preview` value, applies it to [context], and
+     * invokes [onApplied] once the preview target has resolved. Does
+     * nothing when [raw] is malformed.
+     */
+    @JvmStatic
+    fun apply(
+        scope: CoroutineScope,
+        context: ConvertContext,
+        raw: String?,
+        onApplied: Runnable,
+    ) {
+        val parsed = raw?.let { PreviewParam.parse(it) } ?: return
+        scope.launch {
+            context.setPreview(parsed.first, parsed.second)
+            onApplied.run()
+        }
+    }
+}
+```
+
+```java
+// Java caller
+String raw = getIntent().getData() == null
+    ? null
+    : getIntent().getData().getQueryParameter("convert_preview");
+
+PreviewBridge.apply(scope, previewCtx, raw, () -> render(previewCtx.runExperience("homepage-redesign")));
+```
+
+`PreviewParam.parse` itself is `@JvmStatic` and Java-friendly — it returns a `kotlin.Pair<String, String>`, read via `getFirst()` / `getSecond()`, or `null` on a malformed value. See [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation).
+
 ## Quick reference
 
 | Kotlin | Java |
@@ -124,6 +170,8 @@ boolean enabled = sdk.isTrackingEnabled();
 | `feature.enabled` | `feature.getEnabled()` |
 | `feature.getString("k")` | `FeatureExtensions.getString(feature, "k")` |
 | `sdk.on(event) { }` | `sdk.on(event, data -> { })` (SAM) |
+| `PreviewParam.parse(raw)` | `PreviewParam.parse(raw)` → `kotlin.Pair` (`@JvmStatic`) |
+| `ctx.setPreview(e, v)` | `suspend` — wrap in a Kotlin bridge (above) |
 
 ## Related pages
 

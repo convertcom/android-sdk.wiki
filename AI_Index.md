@@ -6,7 +6,7 @@ This index helps AI agents find the right documentation page without reading the
 
 This wiki contains two types of pages:
 
-- **Shared docs** (lowercase-hyphenated filenames) — Cross-SDK concept docs whose canonical source is the backend repo at `public/js/tracking/full-stack-docs/` (`concepts/` and `guides/` subdirs). They are identical in prose across the JavaScript, PHP, and Android SDK wikis. Do not edit them here — they are owned by the canonical source.
+- **Shared docs** (lowercase-hyphenated filenames) — Cross-SDK concept docs whose canonical source is the backend repo at `public/js/tracking/full-stack-docs/` (`concepts/` and `guides/` subdirs). The same prose is synced into every Full Stack SDK wiki (JavaScript, PHP, Python, Ruby, Android, iOS), with each wiki keeping only its own language's code blocks. Do not edit them here — they are owned by the canonical source and any edit made here is overwritten on the next sync.
 - **Android-specific docs** (CamelCase filenames) — Written for this SDK only: quickstart, installation, initialization, configuration, return types, code examples, offline behavior, tracking control, Google Play Data Safety, Java interop, and testing.
 
 ## Getting Started
@@ -27,10 +27,10 @@ This wiki contains two types of pages:
 | [Installation](Installation) | Gradle dependency from Maven Central, JDK/SDK levels, R8, permissions |
 | [Initialization](Initialization) | `ConvertSDK.builder(context)`, `onReady`, direct-data mode, event subscription |
 | [Configuration Options](Configuration) | Full builder option reference |
-| [Return Types & Models](ReturnTypes) | Kotlin models (`Variation`, `Feature`), enums (`FeatureStatus`, `GoalDataKey`, `LogLevel`), and feature-variable accessors |
-| [Code Examples](CodeExamples) | Complete Kotlin and Java examples for all SDK methods |
-| [Offline Behavior](OfflineBehavior) | SQLite event queue, WorkManager retry, network-aware flush |
-| [Tracking Control](TrackingControl) | Consent: SDK-level toggle and per-call override |
+| [Return Types & Models](ReturnTypes) | Kotlin models (`Variation`, `Feature`), enums (`FeatureStatus`, `GoalDataKey`, `LogLevel`), `PreviewParam`, and feature-variable accessors |
+| [Code Examples](CodeExamples) | Complete Kotlin and Java examples for all SDK methods, including `setPreview` |
+| [Offline Behavior](OfflineBehavior) | On-disk JSON event queue, atomic drain, WorkManager retry, network-aware flush |
+| [Tracking Control](TrackingControl) | Consent: SDK-level toggle, per-call override, and zero-trace preview |
 | [Google Play Data Safety](DataSafety) | Data Safety form mapping for SDK-generated data |
 | [Java Interop](JavaInterop) | Using the SDK from Java |
 
@@ -56,6 +56,9 @@ This wiki contains two types of pages:
 | [Tracking Conversions](tracking-conversions) | Goal tracking, conversion events, revenue tracking |
 | [Visitor Context & Properties](visitor-context) | Visitor identification, custom properties, cross-session persistence |
 | [Persistent DataStore](persistent-datastore) | Custom data store integration for visitor state persistence |
+| [QA & Preview](qa-and-preview) | Debug tokens for QA config visibility; preview links that force a specific variation |
+| [Mutually Exclusive Experiments](mutual-exclusion) | Preventing experiments from overlapping via the `bucketed_into_experience_key` audience rule |
+| [Direct Tracking Endpoint](direct-tracking-endpoint) | Posting tracking events without an SDK |
 | [Troubleshooting](troubleshooting) | Common issues, debugging techniques, diagnostic steps |
 
 ## Contributing
@@ -69,22 +72,27 @@ This wiki contains two types of pages:
 | Topic | Key difference from JS SDK |
 |-------|---------------------------|
 | Initialization | `ConvertSDK.builder(context).sdkKey("...").build()` — fluent Builder, no public constructor |
-| Async model | Coroutine SDK scope; `onReady { ... }` gates the first decision call |
-| HTTP | OkHttp via `OkHttpClientAdapter` |
+| Async model | Coroutine SDK scope; `onReady { ... }` gates the first decision call. `setPreview` is the only `suspend` public method (JS returns a `Promise`) |
+| Lifecycle events | `READY` fires once per instance; every later successful refresh fires `CONFIG_UPDATED` |
+| HTTP | OkHttp via `OkHttpClientAdapter`; every request carries a non-overridable `User-Agent: ConvertAgent/1.0` |
 | Visitor persistence | App-scoped UUID v4 in `SharedPreferences`; sticky decisions persist per visitor |
-| Config cache | Last-good config cached to an internal-storage file for offline cold start |
-| Offline queue | Durable SQLite queue + WorkManager exponential-backoff flush + `NetworkObserver` |
+| Config cache | Last-good config cached to an internal-storage file for offline cold start; disabled entirely while `debugToken` is set |
+| Offline queue | Durable JSON file (`filesDir/convert-sdk/events.json`) claimed atomically via `EventQueue.drain`, dual-locked (in-process `Mutex` + `events.json.lock`), WorkManager exponential-backoff flush, `NetworkObserver` |
+| Bucketing layout | Version-gated in `BucketingLayoutResolver`: `experience.version > 11` runs the anchored layout (`BucketingManager.getBucketForVisitorAnchored`), else the frozen packed cumulative walk. Hash path identical to the JS SDK either way |
+| Mutual exclusion | `bucketed_into_experience_key` resolves through `BucketedExperienceResolver`, keyed by experience **KEY** — Android's `StoreData.bucketing` shape, a deliberate divergence from the JS SDK's numeric-id keying |
+| Preview | `ConvertContext.setPreview(experienceId, variationId)` — per-context, one-way (no clear API), zero-trace for the whole context |
 | Return types | Kotlin data classes (`Variation`, `Feature`) and enums; variables as `JsonElement` with scalar accessors |
-| Java interop | `@JvmOverloads`, `@JvmStatic`, SAM-convertible `EventCallback fun interface` |
+| Java interop | `@JvmOverloads`, `@JvmStatic`, SAM-convertible `EventCallback fun interface`. `setPreview` needs a Kotlin bridge |
 
 ## Public API Surface (entry points)
 
 ```
 ConvertSDK.builder(context): Builder
-  Builder: sdkKey / sdkKeySecret / data / environment / configEndpoint /
-           trackEndpoint / dataRefreshInterval / batchSize / releaseInterval /
-           hashSeed / maxTraffic / excludeExperienceIdHash / logLevel /
-           trackingEnabled / cacheLevel / rulesKeysCaseSensitive / rulesNegation
+  Builder: sdkKey / sdkKeySecret / debugToken / data / environment /
+           configEndpoint / trackEndpoint / dataRefreshInterval / batchSize /
+           releaseInterval / hashSeed / maxTraffic / excludeExperienceIdHash /
+           logLevel / trackingEnabled / cacheLevel / rulesKeysCaseSensitive /
+           rulesNegation / rulesComparisonProcessor / networkSource / mapper
            -> build(): ConvertSDK
 ConvertSDK
   ├── createContext() / createContext(visitorId) / createContext(visitorId, attributes)
@@ -97,6 +105,10 @@ ConvertContext
   ├── runFeature(key): Feature? / runFeatures(): List<Feature>
   ├── trackConversion(goalKey, goalData?, conversionSetting?)
   ├── hasGoal(goalKey): Boolean
+  ├── suspend setPreview(experienceId, variationId): ConvertContext
   ├── setAttributes / setLocationProperties
   └── setDefaultSegments / setCustomSegments
+PreviewParam.parse(value): Pair<experienceId, variationId>?   // @JvmStatic
 ```
+
+Defaults that consumers most often get wrong: `logLevel` is `DEBUG` (not `ERROR`) and `dataRefreshInterval` is `300_000` ms (5 min). Both live in `ConfigDefaults`.

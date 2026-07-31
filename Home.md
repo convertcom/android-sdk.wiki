@@ -36,8 +36,8 @@ flowchart TD
 The Android SDK shares the same architecture and bucketing algorithm as the [JavaScript SDK](https://github.com/convertcom/javascript-sdk/wiki), so variation assignment is deterministic and identical across SDKs. It is adapted for the Android runtime:
 
 - **Builder, not constructor** — `ConvertSDK.builder(context).sdkKey("...").build()` replaces `new ConvertSDK(config)`. The primary constructor is internal.
-- **Coroutine-based async** — Config fetch and event flush run on a long-lived SDK coroutine scope. `onReady { ... }` gates your first decision call instead of a Promise.
-- **Android adapters** — OkHttp for HTTP, `SharedPreferences` for visitor/sticky state, an internal file for config cache, and SQLite for the offline event queue.
+- **Coroutine-based async** — Config fetch and event flush run on a long-lived SDK coroutine scope. `onReady { ... }` gates your first decision call instead of a Promise, and the one asynchronous public call, `ConvertContext.setPreview(...)`, is a `suspend` function rather than a `Promise`.
+- **Android adapters** — OkHttp for HTTP, `SharedPreferences` for visitor/sticky state, and app-private files for the config cache and the offline event queue.
 - **Offline-safe by design** — Events queue durably to disk and flush via **WorkManager** with exponential backoff; a `NetworkObserver` triggers an immediate flush when connectivity returns.
 - **Privacy-aware** — The default visitor id is an app-scoped UUID v4 (no device identifiers, no PII), lost only on app uninstall.
 - **Typed Kotlin models** — Decisions return Kotlin data classes (`Variation`, `Feature`) and enums (`FeatureStatus`, `GoalDataKey`, `LogLevel`); feature variables use `kotlinx.serialization` `JsonElement` with scalar accessor extensions.
@@ -82,6 +82,9 @@ The Android SDK shares the same architecture and bucketing algorithm as the [Jav
 - [Tracking Conversions](https://github.com/convertcom/android-sdk/wiki/tracking-conversions)
 - [Visitor Context & Properties](https://github.com/convertcom/android-sdk/wiki/visitor-context)
 - [Persistent DataStore](https://github.com/convertcom/android-sdk/wiki/persistent-datastore)
+- [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview)
+- [Mutually Exclusive Experiments](https://github.com/convertcom/android-sdk/wiki/mutual-exclusion)
+- [Direct Tracking Endpoint](https://github.com/convertcom/android-sdk/wiki/direct-tracking-endpoint)
 - [Troubleshooting](https://github.com/convertcom/android-sdk/wiki/troubleshooting)
 
 ## Contributing

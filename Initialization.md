@@ -1,6 +1,6 @@
 # Initialization
 
-`ConvertSDK` has no public constructor. Every instance is built through `ConvertSDK.builder(context).build()`. Create exactly one instance per process — ideally from `Application.onCreate()` — because the SDK owns a long-lived coroutine scope, a SQLite offline queue, a WorkManager registration, and network observers. Multiple instances waste resources and can produce duplicate tracking events.
+`ConvertSDK` has no public constructor. Every instance is built through `ConvertSDK.builder(context).build()`. Create exactly one instance per process — ideally from `Application.onCreate()` — because the SDK owns a long-lived coroutine scope, a durable on-disk event queue, a WorkManager registration, and network observers. Multiple instances waste resources and can produce duplicate tracking events.
 
 ## The Builder
 
@@ -52,6 +52,23 @@ sdk.onReady {
 A callback registered **after** the SDK is already ready still runs — it is dispatched on the next coroutine tick, so there is no timing race. Callbacks dispatch on `Dispatchers.Default`; marshal back to the main thread inside the callback before touching UI.
 
 `onReady` returns the SDK instance, so it chains fluently.
+
+### Ready fires once — later refreshes are a different event
+
+`onReady` (and `SystemEvents.READY`) fires **exactly once per SDK instance**, on the first config seed — whichever source supplies it: direct-data mode, the initial network fetch, or the local config cache on an offline cold start. Every *subsequent* successful config load — each tick of the foreground refresh loop — fires `SystemEvents.CONFIG_UPDATED` instead, carrying a `timestamp`.
+
+So put one-time bootstrap work in `onReady`, and anything that must re-run when the config changes (re-reading a feature flag, re-rendering a variation) behind `CONFIG_UPDATED`:
+
+```kotlin
+import com.convert.sdk.android.EventCallback
+import com.convert.sdk.core.event.SystemEvents
+
+sdk.onReady { /* runs once */ }
+
+sdk.on(SystemEvents.CONFIG_UPDATED, EventCallback { data ->
+    // A fresh config just landed — re-evaluate anything you cached.
+})
+```
 
 ## Subscribing to other events
 

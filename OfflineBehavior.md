@@ -17,16 +17,26 @@ flowchart TD
     I[App returns to foreground] -->|restore| B
 ```
 
-1. **Config fetch fails** → the last successfully cached config is loaded from app-private storage (`filesDir/convert-sdk/config.json`). If no cache exists either, `runExperience` returns `null` until the next successful fetch.
+1. **Config fetch fails** → the last successfully cached config is loaded from app-private storage (`filesDir/convert-sdk/config.json`). If no cache exists either, `runExperience` returns `null` until the next successful fetch. One exception: a build configured with a `debugToken` never reads or writes that cache, so a QA build has no offline cold-start fallback by design — see [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration).
 2. **Tracking events generated while offline** → persisted to a durable on-disk queue — a JSON file at `filesDir/convert-sdk/events.json`, written atomically (tmp file + rename). The queue survives app restarts and device reboots.
 3. **Connectivity returns** → a `NetworkObserver` (using `ConnectivityManager.registerDefaultNetworkCallback`) drains the persisted queue and triggers a flush.
 4. **Backoff & retry** → failed flushes reschedule via **WorkManager** with exponential backoff (10s base, doubling: 10s → 20s → 40s, capped). WorkManager survives app-kill and reboot, so an event enqueued today still ships after the user next launches the app.
+
+Every outbound request the SDK makes — the foreground path and the background flush job alike — announces `User-Agent: ConvertAgent/1.0`. It is an SDK invariant applied after any caller-supplied headers, so it cannot be overridden; it is what exempts SDK traffic from the tracking server's bot filter. You do not need to configure anything for this.
+
+## Nothing is lost, and nothing is sent twice
+
+Two properties are worth knowing when you reason about the queue:
+
+- **Claiming the queue is atomic.** Every reader — the reconnect callback, the return-to-foreground restore, and the background flush job — takes the queue in a single locked read-and-remove step, so an event persisted at the same moment can never be silently dropped between the read and the delete. The lock is layered: one in-process lock shared by every queue instance over the same file (the flush worker usually runs in your app's process, so it is a second instance over the same file), plus a lock file for the multi-process case.
+- **A failed delivery puts the events back.** If the background job claims the queue and the POST then fails or returns a non-2xx, it re-persists exactly what it claimed before asking WorkManager to retry. Restored events are matched against what is already queued in memory by visitor id *and* payload, so a duplicate is dropped while two different visitors' identical-looking events are both kept.
 
 ## Storage locations
 
 | What | Where |
 |---|---|
 | Offline event queue | `filesDir/convert-sdk/events.json` (app-private, mode 0700 parent dir) |
+| Queue write lock | `filesDir/convert-sdk/events.json.lock` (sibling lock file; also a transient `events.json.tmp` during an atomic write) |
 | Last-good config cache | `filesDir/convert-sdk/config.json` |
 | Visitor id + sticky state | `SharedPreferences` file `com.convert.sdk.visitor` |
 | Retry job | WorkManager unique work named `convert-event-flush` |

@@ -67,7 +67,39 @@ val variation = ctx.runExperience("homepage-redesign", enableTracking = false)
 ctx.runExperiences(enableTracking = false)
 ```
 
-Bucketing, sticky persistence, audience rules, and the internal `bucketing` event still fire — only the outbound network event is skipped. See [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl).
+Bucketing, audience rules, and sticky persistence still run — the visitor is bucketed and the decision is stored. What is suppressed is *both* reporting paths: the outbound network event **and** the in-process `bucketing` event, so observers do not see a signal for a call you asked to be silent. See [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl).
+
+## Preview a specific variation
+
+`setPreview` forces one experience to resolve as a chosen variation on **this context only** — bypassing audiences, segments, locations, the environment check, experience and variation status, traffic allocation, any stored sticky decision, and the bucketing hash. That makes a draft or paused experience previewable exactly like a running one.
+
+It is a `suspend` function, and awaiting it matters: when the previewed experience is not in the currently-loaded config, `setPreview` fetches it and does not return until the target has resolved. Await it, *then* render the screen that runs the experience.
+
+```kotlin
+import com.convert.sdk.core.preview.PreviewParam
+
+// In the Activity/Fragment that receives the deep link.
+val raw = intent.data?.getQueryParameter("convert_preview")
+val parsed = raw?.let { PreviewParam.parse(it) } // null on a malformed value
+
+if (parsed != null) {
+    lifecycleScope.launch {
+        val previewCtx = sdk.createContext()
+        previewCtx.setPreview(parsed.first, parsed.second) // (experienceId, variationId)
+        render(previewCtx.runExperience("homepage-redesign"))
+    }
+}
+```
+
+Note the ids are the **numeric** experience and variation ids from your dashboard, not the merchant-defined keys — `runExperience` still takes the key.
+
+Three behaviors worth designing around:
+
+- **Zero trace, whole context.** While a preview is active, that context writes nothing: no tracking events, no in-process `bucketing` / `conversion` events, no sticky decision, no goal-tracked mark, no segment persistence — for *every* experience and goal on it, not just the previewed one. Other experiences still decide normally so the screen renders coherently. A different, non-preview context on the same `ConvertSDK` buckets, persists, and tracks as usual.
+- **There is no "clear preview".** `setPreview` is one-way for the lifetime of the context it was called on. To leave preview mode, stop using that context and go back to a normal one — which is why the snippet above builds a dedicated `previewCtx` instead of previewing the context the rest of the app uses.
+- **Bad input is inert, not fatal.** An unknown experience id, or a variation id that is not in the previewed experience, logs a WARN and leaves the context with no preview at all — it immediately resumes fully normal bucketing, tracking, and persistence.
+
+`runExperience(key)` consults the preview override before anything else, so it returns the forced variation even for an experience absent from the loaded config. `runExperiences()` iterates the experiences *in* the loaded config, so an experience reachable only through the preview fetch is not part of that list — set a `debugToken` if you need draft and paused experiences to show up in the normal config fetch too. See the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide.
 
 ## Evaluate a feature flag
 
