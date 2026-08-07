@@ -1,6 +1,6 @@
 # Code Examples
 
-Complete, copy-pasteable examples for every public method of the Convert Android SDK. Kotlin is shown first; see [Java Interop](https://github.com/convertcom/android-sdk/wiki/JavaInterop) for the Java equivalents. All examples assume a single `ConvertSDK` instance built once in `Application.onCreate()` (see [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization)).
+Complete, copy-pasteable examples for every public method of the Convert Android SDK. Kotlin is shown first; see [Java Interop](JavaInterop) for the Java equivalents. All examples assume a single `ConvertSDK` instance built once in `Application.onCreate()` (see [Initialization](Initialization)).
 
 ## Build the SDK
 
@@ -67,7 +67,7 @@ val variation = ctx.runExperience("homepage-redesign", enableTracking = false)
 ctx.runExperiences(enableTracking = false)
 ```
 
-Bucketing, audience rules, and sticky persistence still run — the visitor is bucketed and the decision is stored. What is suppressed is *both* reporting paths: the outbound network event **and** the in-process `bucketing` event, so observers do not see a signal for a call you asked to be silent. See [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl).
+Bucketing, audience rules, and sticky persistence still run — the visitor is bucketed and the decision is stored. What is suppressed is *both* reporting paths: the outbound network event **and** the in-process `bucketing` event, so observers do not see a signal for a call you asked to be silent. See [Tracking Control](TrackingControl).
 
 ## Preview a specific variation
 
@@ -99,7 +99,7 @@ Three behaviors worth designing around:
 - **There is no "clear preview".** `setPreview` is one-way for the lifetime of the context it was called on. To leave preview mode, stop using that context and go back to a normal one — which is why the snippet above builds a dedicated `previewCtx` instead of previewing the context the rest of the app uses.
 - **Bad input is inert, not fatal.** An unknown experience id, or a variation id that is not in the previewed experience, logs a WARN and leaves the context with no preview at all — it immediately resumes fully normal bucketing, tracking, and persistence.
 
-`runExperience(key)` consults the preview override before anything else, so it returns the forced variation even for an experience absent from the loaded config. `runExperiences()` iterates the experiences *in* the loaded config, so an experience reachable only through the preview fetch is not part of that list — set a `debugToken` if you need draft and paused experiences to show up in the normal config fetch too. See the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide.
+`runExperience(key)` consults the preview override before anything else, so it returns the forced variation even for an experience absent from the loaded config. `runExperiences()` iterates the experiences *in* the loaded config, so an experience reachable only through the preview fetch is not part of that list — set a `debugToken` if you need draft and paused experiences to show up in the normal config fetch too. See the shared [QA & Preview](qa-and-preview) guide.
 
 ## Evaluate a feature flag
 
@@ -164,7 +164,7 @@ ctx.trackConversion(
 )
 ```
 
-On the repeat call the bare conversion is skipped (already recorded), the transaction payload is sent, and the `conversion` event fires. See [Tracking Conversions](https://github.com/convertcom/android-sdk/wiki/tracking-conversions).
+On the repeat call the bare conversion is skipped (already recorded), the transaction payload is sent, and the `conversion` event fires. See [Tracking Conversions](tracking-conversions).
 
 ## Check whether a goal exists
 
@@ -201,7 +201,7 @@ ctx.setCustomSegments(mapOf(
 ))
 ```
 
-Segments flow into outbound tracking events and feed audience rules. Both setters replace (not merge). Pass `emptyMap()` to clear on sign-out. See [Segments](https://github.com/convertcom/android-sdk/wiki/segments).
+Segments flow into outbound tracking events and feed audience rules. Both setters replace (not merge). Pass `emptyMap()` to clear on sign-out. See [Segments](segments).
 
 ## Subscribe to and unsubscribe from events
 
@@ -224,10 +224,10 @@ sdk.setTrackingEnabled(true)  // e.g. on consent re-grant
 val enabled = sdk.isTrackingEnabled()
 ```
 
-See [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl) for the full consent matrix.
+See [Tracking Control](TrackingControl) for the full consent matrix.
 
 ## Next steps
 
-- [Return Types & Models](https://github.com/convertcom/android-sdk/wiki/ReturnTypes) — what each call returns
-- [Java Interop](https://github.com/convertcom/android-sdk/wiki/JavaInterop) — the Java forms of these calls
-- [Offline Behavior](https://github.com/convertcom/android-sdk/wiki/OfflineBehavior) — what happens to tracked events offline
+- [Return Types & Models](ReturnTypes) — what each call returns
+- [Java Interop](JavaInterop) — the Java forms of these calls
+- [Offline Behavior](OfflineBehavior) — what happens to tracked events offline

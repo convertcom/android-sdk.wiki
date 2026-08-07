@@ -16,7 +16,7 @@ val sdk = ConvertSDK.builder(applicationContext)
 
 `ConvertSDK.builder(context)` immediately reduces the passed context to its application context, so the SDK never retains an `Activity` or `Fragment`. You can safely pass an `Activity` — only the application context is kept.
 
-Every builder setter is optional **except** `sdkKey(...)` or `data(...)`. See [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration) for the full list.
+Every builder setter is optional **except** `sdkKey(...)` or `data(...)`. See [Configuration Options](Configuration) for the full list.
 
 ## Direct-data mode (pre-fetched config)
 
@@ -86,7 +86,7 @@ val token = sdk.on(SystemEvents.BUCKETING, EventCallback { data ->
 sdk.off(SystemEvents.BUCKETING, token)
 ```
 
-Both the token form and the callback-identity form of `off(...)` work. Prefer the token form for new code. The `SystemEvents` constants are listed in [Return Types & Models](https://github.com/convertcom/android-sdk/wiki/ReturnTypes) and explained in the shared [Event System](https://github.com/convertcom/android-sdk/wiki/event-system) doc.
+Both the token form and the callback-identity form of `off(...)` work. Prefer the token form for new code. The `SystemEvents` constants are listed in [Return Types & Models](ReturnTypes) and explained in the shared [Event System](event-system) doc.
 
 ## Creating a visitor context
 
@@ -106,10 +106,10 @@ val ctx = sdk.createContext(
 )
 ```
 
-The explicit-id overloads neither read nor write the auto-UUID, so you can hold an anonymous context and a signed-in context in the same session. See the shared [Visitor Context](https://github.com/convertcom/android-sdk/wiki/visitor-context) doc for the conceptual model, and [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples) for full flows.
+The explicit-id overloads neither read nor write the auto-UUID, so you can hold an anonymous context and a signed-in context in the same session. See the shared [Visitor Context](visitor-context) doc for the conceptual model, and [Code Examples](CodeExamples) for full flows.
 
 ## Next steps
 
-- [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration) — every builder option and its default
-- [Return Types & Models](https://github.com/convertcom/android-sdk/wiki/ReturnTypes) — what `runExperience` / `runFeature` return
-- [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples) — end-to-end snippets
+- [Configuration Options](Configuration) — every builder option and its default
+- [Return Types & Models](ReturnTypes) — what `runExperience` / `runFeature` return
+- [Code Examples](CodeExamples) — end-to-end snippets

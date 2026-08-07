@@ -1,6 +1,6 @@
 # Android Quickstart
 
-Get the Convert Android SDK running and serving your first experiment. This page is the fast path; for the conceptual background read [Quickstart Overview](https://github.com/convertcom/android-sdk/wiki/quickstart-overview) and [How Convert Works](https://github.com/convertcom/android-sdk/wiki/how-convert-works) first.
+Get the Convert Android SDK running and serving your first experiment. This page is the fast path; for the conceptual background read [Quickstart Overview](quickstart-overview) and [How Convert Works](how-convert-works) first.
 
 You need an SDK Key from your Convert dashboard and an Android project on `minSdk` 24 or higher.
 
@@ -23,7 +23,7 @@ dependencies {
 }
 ```
 
-See [Installation](https://github.com/convertcom/android-sdk/wiki/Installation) for JDK and SDK-level requirements, R8 notes, and permissions.
+See [Installation](Installation) for JDK and SDK-level requirements, R8 notes, and permissions.
 
 ## 2. Initialize once in `Application.onCreate()`
 
@@ -95,11 +95,11 @@ ctx.trackConversion(
 )
 ```
 
-`trackConversion` is fire-and-forget. Events are batched, persisted to disk, and flushed in the background — they survive an offline device and an app restart. See [Offline Behavior](https://github.com/convertcom/android-sdk/wiki/OfflineBehavior).
+`trackConversion` is fire-and-forget. Events are batched, persisted to disk, and flushed in the background — they survive an offline device and an app restart. See [Offline Behavior](OfflineBehavior).
 
 ## Next steps
 
-- [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization) — `onReady`, direct-data mode, event subscription
-- [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration) — every builder option
-- [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples) — complete Kotlin and Java snippets for every method
-- [Running Experiences](https://github.com/convertcom/android-sdk/wiki/running-experiences) — the cross-SDK guide
+- [Initialization](Initialization) — `onReady`, direct-data mode, event subscription
+- [Configuration Options](Configuration) — every builder option
+- [Code Examples](CodeExamples) — complete Kotlin and Java snippets for every method
+- [Running Experiences](running-experiences) — the cross-SDK guide

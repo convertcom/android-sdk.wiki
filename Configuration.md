@@ -45,10 +45,10 @@ The builder also exposes parity setters that exist so the full JS `Config` surfa
 ## Notes on key options
 
 - **`logLevel`** accepts `LogLevel.ERROR`, `WARN`, `INFO`, `DEBUG`, `TRACE`, or `SILENT`. The floor is inclusive — `INFO` emits error/warn/info and drops debug. The default is `DEBUG`, which is deliberately chatty for integration work: **set an explicit `logLevel` for production builds** (`INFO` or `ERROR`), or `SILENT` to drop every line. `TRACE` currently emits the same set as `DEBUG` — the logger has no separate trace sink. See [Logging](#logging-during-development).
-- **`trackingEnabled(false)`** is the boot-time equivalent of `sdk.setTrackingEnabled(false)` — useful when consent is unknown at launch. Flip it at runtime once consent resolves. See [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl).
+- **`trackingEnabled(false)`** is the boot-time equivalent of `sdk.setTrackingEnabled(false)` — useful when consent is unknown at launch. Flip it at runtime once consent resolves. See [Tracking Control](TrackingControl).
 - **`dataRefreshInterval`** drives the foreground config-refresh loop. The loop runs only while the app is in the foreground and only after the first config has loaded.
-- **`hashSeed`, `maxTraffic`, `excludeExperienceIdHash`** affect bucketing math. Leave them at their defaults unless you are matching a legacy account's bucketing — see the shared [Bucketing Algorithm](https://github.com/convertcom/android-sdk/wiki/bucketing-algorithm) doc.
-- **`debugToken`** is a QA credential, not a production option. While it is set, every config request carries the token plus a forced low-cache hint, and the on-disk config cache is neither read nor written — so a QA build always sees fresh config, including draft and paused entities. The token is never sent to the tracking endpoint, and it is redacted from the SDK's own log output (both in the rendered config and in failed-request URLs). Generate one from your Convert dashboard. See the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide.
+- **`hashSeed`, `maxTraffic`, `excludeExperienceIdHash`** affect bucketing math. Leave them at their defaults unless you are matching a legacy account's bucketing — see the shared [Bucketing Algorithm](bucketing-algorithm) doc.
+- **`debugToken`** is a QA credential, not a production option. While it is set, every config request carries the token plus a forced low-cache hint, and the on-disk config cache is neither read nor written — so a QA build always sees fresh config, including draft and paused entities. The token is never sent to the tracking endpoint, and it is redacted from the SDK's own log output (both in the rendered config and in failed-request URLs). Generate one from your Convert dashboard. See the shared [QA & Preview](qa-and-preview) guide.
 
 ## Logging during development
 
@@ -69,6 +69,6 @@ adb logcat -s ConvertSDK:V
 
 ## Next steps
 
-- [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization) — builder usage, `onReady`, direct-data mode
-- [Return Types & Models](https://github.com/convertcom/android-sdk/wiki/ReturnTypes) — `LogLevel` and the other enums
-- [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl) — the tracking switch in depth
+- [Initialization](Initialization) — builder usage, `onReady`, direct-data mode
+- [Return Types & Models](ReturnTypes) — `LogLevel` and the other enums
+- [Tracking Control](TrackingControl) — the tracking switch in depth

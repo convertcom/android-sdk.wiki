@@ -45,48 +45,48 @@ The Android SDK shares the same architecture and bucketing algorithm as the [Jav
 
 ## Getting Started
 
-- [How Convert Works](https://github.com/convertcom/android-sdk/wiki/how-convert-works)
-- [Architecture Overview](https://github.com/convertcom/android-sdk/wiki/architecture-overview)
-- [Data Model Reference](https://github.com/convertcom/android-sdk/wiki/data-model)
-- [Quickstart Overview](https://github.com/convertcom/android-sdk/wiki/quickstart-overview)
-- [Requirements & Constraints](https://github.com/convertcom/android-sdk/wiki/fullstack-constraints)
+- [How Convert Works](how-convert-works)
+- [Architecture Overview](architecture-overview)
+- [Data Model Reference](data-model)
+- [Quickstart Overview](quickstart-overview)
+- [Requirements & Constraints](fullstack-constraints)
 
 ## Android SDK
 
-- [Quickstart](https://github.com/convertcom/android-sdk/wiki/Quickstart)
-- [Installation](https://github.com/convertcom/android-sdk/wiki/Installation)
-- [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization)
-- [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration)
-- [Return Types & Models](https://github.com/convertcom/android-sdk/wiki/ReturnTypes)
-- [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples)
-- [Offline Behavior](https://github.com/convertcom/android-sdk/wiki/OfflineBehavior)
-- [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl)
-- [Google Play Data Safety](https://github.com/convertcom/android-sdk/wiki/DataSafety)
-- [Java Interop](https://github.com/convertcom/android-sdk/wiki/JavaInterop)
+- [Quickstart](Quickstart)
+- [Installation](Installation)
+- [Initialization](Initialization)
+- [Configuration Options](Configuration)
+- [Return Types & Models](ReturnTypes)
+- [Code Examples](CodeExamples)
+- [Offline Behavior](OfflineBehavior)
+- [Tracking Control](TrackingControl)
+- [Google Play Data Safety](DataSafety)
+- [Java Interop](JavaInterop)
 
 ## Core Concepts
 
-- [Experiences & Variations](https://github.com/convertcom/android-sdk/wiki/experiences-and-variations)
-- [Feature Flags](https://github.com/convertcom/android-sdk/wiki/feature-flags)
-- [Bucketing Algorithm](https://github.com/convertcom/android-sdk/wiki/bucketing-algorithm)
-- [Rule Evaluation & Targeting](https://github.com/convertcom/android-sdk/wiki/rule-evaluation)
-- [Segments](https://github.com/convertcom/android-sdk/wiki/segments)
-- [Data Management](https://github.com/convertcom/android-sdk/wiki/data-management)
-- [Event System](https://github.com/convertcom/android-sdk/wiki/event-system)
-- [API Communication & Tracking](https://github.com/convertcom/android-sdk/wiki/api-communication)
+- [Experiences & Variations](experiences-and-variations)
+- [Feature Flags](feature-flags)
+- [Bucketing Algorithm](bucketing-algorithm)
+- [Rule Evaluation & Targeting](rule-evaluation)
+- [Segments](segments)
+- [Data Management](data-management)
+- [Event System](event-system)
+- [API Communication & Tracking](api-communication)
 
 ## How-To Guides
 
-- [Running Experiences](https://github.com/convertcom/android-sdk/wiki/running-experiences)
-- [Running Features](https://github.com/convertcom/android-sdk/wiki/running-features)
-- [Tracking Conversions](https://github.com/convertcom/android-sdk/wiki/tracking-conversions)
-- [Visitor Context & Properties](https://github.com/convertcom/android-sdk/wiki/visitor-context)
-- [Persistent DataStore](https://github.com/convertcom/android-sdk/wiki/persistent-datastore)
-- [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview)
-- [Mutually Exclusive Experiments](https://github.com/convertcom/android-sdk/wiki/mutual-exclusion)
-- [Direct Tracking Endpoint](https://github.com/convertcom/android-sdk/wiki/direct-tracking-endpoint)
-- [Troubleshooting](https://github.com/convertcom/android-sdk/wiki/troubleshooting)
+- [Running Experiences](running-experiences)
+- [Running Features](running-features)
+- [Tracking Conversions](tracking-conversions)
+- [Visitor Context & Properties](visitor-context)
+- [Persistent DataStore](persistent-datastore)
+- [QA & Preview](qa-and-preview)
+- [Mutually Exclusive Experiments](mutual-exclusion)
+- [Direct Tracking Endpoint](direct-tracking-endpoint)
+- [Troubleshooting](troubleshooting)
 
 ## Contributing
 
-- [Testing](https://github.com/convertcom/android-sdk/wiki/Testing)
+- [Testing](Testing)

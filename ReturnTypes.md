@@ -127,7 +127,7 @@ ctx.trackConversion(
 public enum class LogLevel { ERROR, WARN, INFO, DEBUG, TRACE, SILENT }
 ```
 
-Passed to `Builder.logLevel(...)` as an inclusive floor — `INFO` emits error/warn/info and drops debug; `SILENT` drops everything. The default is `DEBUG`, so set an explicit level for production builds. See [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration).
+Passed to `Builder.logLevel(...)` as an inclusive floor — `INFO` emits error/warn/info and drops debug; `SILENT` drops everything. The default is `DEBUG`, so set an explicit level for production builds. See [Configuration Options](Configuration).
 
 ## `PreviewParam`
 
@@ -143,7 +143,7 @@ val parsed: Pair<String, String>? = PreviewParam.parse("12345.67890")
 
 Both segments must be non-empty and numeric-only, split on a single dot. Anything else — a missing dot, an extra dot, an empty or non-numeric segment — returns `null`. It is a pure function: it never throws, logs, or performs I/O, so guarding on `null` and falling through to normal behavior is the whole error path. `parse` is `@JvmStatic`, so Java callers reach it as `PreviewParam.parse(raw)`.
 
-The forced decision itself is produced internally by `PreviewDecision`, which returns the same `Variation` shape as a normal decision with `bucketingAllocation = null` (no hash was computed). You do not call it — `runExperience` consults it for you once a preview is set. See the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide and [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation).
+The forced decision itself is produced internally by `PreviewDecision`, which returns the same `Variation` shape as a normal decision with `bucketingAllocation = null` (no hash was computed). You do not call it — `runExperience` consults it for you once a preview is set. See the shared [QA & Preview](qa-and-preview) guide and [Code Examples](CodeExamples#preview-a-specific-variation).
 
 ## `SystemEvents`
 
@@ -162,7 +162,7 @@ Well-known event names you can subscribe to with `sdk.on(event, callback)`. Each
 | `AUDIENCES` | `audiences` |
 | `DATA_STORE_QUEUE_RELEASED` | `datastore.queue.released` |
 
-The shared [Event System](https://github.com/convertcom/android-sdk/wiki/event-system) doc explains when each fires.
+The shared [Event System](event-system) doc explains when each fires.
 
 ## `EventCallback` and `SubscriptionToken`
 
@@ -172,9 +172,9 @@ public fun interface EventCallback {
 }
 ```
 
-`EventCallback` is a Kotlin `fun interface`, so Kotlin and Java lambdas both convert to it. `sdk.on(event, callback)` returns an opaque `SubscriptionToken`; pass it to `sdk.off(event, token)` to unsubscribe. See [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization) and [Java Interop](https://github.com/convertcom/android-sdk/wiki/JavaInterop).
+`EventCallback` is a Kotlin `fun interface`, so Kotlin and Java lambdas both convert to it. `sdk.on(event, callback)` returns an opaque `SubscriptionToken`; pass it to `sdk.off(event, token)` to unsubscribe. See [Initialization](Initialization) and [Java Interop](JavaInterop).
 
 ## Next steps
 
-- [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples) — these types in complete flows
-- [Feature Flags](https://github.com/convertcom/android-sdk/wiki/feature-flags) — the shared feature-flag concept doc
+- [Code Examples](CodeExamples) — these types in complete flows
+- [Feature Flags](feature-flags) — the shared feature-flag concept doc

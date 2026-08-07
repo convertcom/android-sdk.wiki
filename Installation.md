@@ -54,19 +54,19 @@ For the best offline-recovery behavior, declare `ACCESS_NETWORK_STATE` in your a
 
 The SDK uses this permission to observe connectivity changes. When the device regains connectivity, the SDK triggers an immediate flush of any events queued while offline.
 
-If the permission is missing, the SDK **degrades gracefully**: it catches the resulting `SecurityException` during observer registration and continues. Queued events still flush on the next scheduled batch — only the "flush immediately on reconnect" optimization is skipped. See [Offline Behavior](https://github.com/convertcom/android-sdk/wiki/OfflineBehavior).
+If the permission is missing, the SDK **degrades gracefully**: it catches the resulting `SecurityException` during observer registration and continues. Queued events still flush on the next scheduled batch — only the "flush immediately on reconnect" optimization is skipped. See [Offline Behavior](OfflineBehavior).
 
 ## Verifying the integration
 
-After adding the dependency and initializing the SDK (see [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization)), set `logLevel(LogLevel.DEBUG)` and watch Logcat:
+After adding the dependency and initializing the SDK (see [Initialization](Initialization)), set `logLevel(LogLevel.DEBUG)` and watch Logcat:
 
 ```bash
 adb logcat -s ConvertSDK:V
 ```
 
-A successful integration logs the config fetch and, once ready, fires the `ready` event. See [Troubleshooting](https://github.com/convertcom/android-sdk/wiki/troubleshooting) if decisions keep returning `null`.
+A successful integration logs the config fetch and, once ready, fires the `ready` event. See [Troubleshooting](troubleshooting) if decisions keep returning `null`.
 
 ## Next steps
 
-- [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization) — build the SDK instance and wait for config
-- [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration) — every builder option
+- [Initialization](Initialization) — build the SDK instance and wait for config
+- [Configuration Options](Configuration) — every builder option

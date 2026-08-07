@@ -53,7 +53,7 @@ A context with an active preview reports nothing at all, and this axis reaches f
 
 That applies to **every** experience and goal on that context, not just the previewed one — other experiences still *decide* normally so the screen renders coherently, they simply leave no trace. A separate, non-preview context on the same `ConvertSDK` is unaffected and tracks as usual.
 
-Preview is one-way for the lifetime of the context it was set on; there is no clear-preview call. See [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation) and the shared [QA & Preview](https://github.com/convertcom/android-sdk/wiki/qa-and-preview) guide.
+Preview is one-way for the lifetime of the context it was set on; there is no clear-preview call. See [Code Examples](CodeExamples#preview-a-specific-variation) and the shared [QA & Preview](qa-and-preview) guide.
 
 ## How the axes combine
 
@@ -77,10 +77,10 @@ The SDK-level toggle is an **AND gate** over the per-call flag: an event ships o
 
 ## Relationship to the offline queue
 
-Disabling tracking stops events from being **enqueued**. It does not flush or clear events already persisted offline — those continue through the normal delivery path. See [Offline Behavior](https://github.com/convertcom/android-sdk/wiki/OfflineBehavior).
+Disabling tracking stops events from being **enqueued**. It does not flush or clear events already persisted offline — those continue through the normal delivery path. See [Offline Behavior](OfflineBehavior).
 
 ## Related pages
 
-- [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration) — the `trackingEnabled` builder option
-- [Google Play Data Safety](https://github.com/convertcom/android-sdk/wiki/DataSafety) — what data the SDK collects when tracking is on
-- [Tracking Conversions](https://github.com/convertcom/android-sdk/wiki/tracking-conversions) — the shared conversion concept doc
+- [Configuration Options](Configuration) — the `trackingEnabled` builder option
+- [Google Play Data Safety](DataSafety) — what data the SDK collects when tracking is on
+- [Tracking Conversions](tracking-conversions) — the shared conversion concept doc

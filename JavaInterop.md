@@ -1,6 +1,6 @@
 # Java Interop
 
-The Convert Android SDK is Kotlin-first but designed for clean use from Java. Static factories, default-argument overloads, and SAM-convertible callbacks mean Java callers need no Kotlin glue. This page shows the Java forms of the common calls; the Kotlin forms are in [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples).
+The Convert Android SDK is Kotlin-first but designed for clean use from Java. Static factories, default-argument overloads, and SAM-convertible callbacks mean Java callers need no Kotlin glue. This page shows the Java forms of the common calls; the Kotlin forms are in [Code Examples](CodeExamples).
 
 ## Build the SDK
 
@@ -158,7 +158,7 @@ String raw = getIntent().getData() == null
 PreviewBridge.apply(scope, previewCtx, raw, () -> render(previewCtx.runExperience("homepage-redesign")));
 ```
 
-`PreviewParam.parse` itself is `@JvmStatic` and Java-friendly — it returns a `kotlin.Pair<String, String>`, read via `getFirst()` / `getSecond()`, or `null` on a malformed value. See [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation).
+`PreviewParam.parse` itself is `@JvmStatic` and Java-friendly — it returns a `kotlin.Pair<String, String>`, read via `getFirst()` / `getSecond()`, or `null` on a malformed value. See [Code Examples](CodeExamples#preview-a-specific-variation).
 
 ## Quick reference
 
@@ -175,5 +175,5 @@ PreviewBridge.apply(scope, previewCtx, raw, () -> render(previewCtx.runExperienc
 
 ## Related pages
 
-- [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples) — the Kotlin forms
-- [Return Types & Models](https://github.com/convertcom/android-sdk/wiki/ReturnTypes) — the types referenced here
+- [Code Examples](CodeExamples) — the Kotlin forms
+- [Return Types & Models](ReturnTypes) — the types referenced here

@@ -17,7 +17,7 @@ flowchart TD
     I[App returns to foreground] -->|restore| B
 ```
 
-1. **Config fetch fails** → the last successfully cached config is loaded from app-private storage (`filesDir/convert-sdk/config.json`). If no cache exists either, `runExperience` returns `null` until the next successful fetch. One exception: a build configured with a `debugToken` never reads or writes that cache, so a QA build has no offline cold-start fallback by design — see [Configuration Options](https://github.com/convertcom/android-sdk/wiki/Configuration).
+1. **Config fetch fails** → the last successfully cached config is loaded from app-private storage (`filesDir/convert-sdk/config.json`). If no cache exists either, `runExperience` returns `null` until the next successful fetch. One exception: a build configured with a `debugToken` never reads or writes that cache, so a QA build has no offline cold-start fallback by design — see [Configuration Options](Configuration).
 2. **Tracking events generated while offline** → persisted to a durable on-disk queue — a JSON file at `filesDir/convert-sdk/events.json`, written atomically (tmp file + rename). The queue survives app restarts and device reboots.
 3. **Connectivity returns** → a `NetworkObserver` (using `ConnectivityManager.registerDefaultNetworkCallback`) drains the persisted queue and triggers a flush.
 4. **Backoff & retry** → failed flushes reschedule via **WorkManager** with exponential backoff (10s base, doubling: 10s → 20s → 40s, capped). WorkManager survives app-kill and reboot, so an event enqueued today still ships after the user next launches the app.
@@ -68,7 +68,7 @@ The reconnect-triggered flush relies on `ACCESS_NETWORK_STATE`. Declare it for t
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-If the permission is absent, `registerDefaultNetworkCallback` throws a `SecurityException` that the SDK catches and swallows — it degrades gracefully. Queued events still ship on the next scheduled batch; only the immediate "flush on reconnect" push is skipped. See [Installation](https://github.com/convertcom/android-sdk/wiki/Installation).
+If the permission is absent, `registerDefaultNetworkCallback` throws a `SecurityException` that the SDK catches and swallows — it degrades gracefully. Queued events still ship on the next scheduled batch; only the immediate "flush on reconnect" push is skipped. See [Installation](Installation).
 
 ## Inspecting the queue during development
 
@@ -77,10 +77,10 @@ If the permission is absent, `registerDefaultNetworkCallback` throws a `Security
 adb shell dumpsys jobscheduler | grep convert-event-flush
 ```
 
-You can also use Android Studio's **App Inspection → Background Task Inspector** to watch the `convert-event-flush` worker. See [Troubleshooting](https://github.com/convertcom/android-sdk/wiki/troubleshooting).
+You can also use Android Studio's **App Inspection → Background Task Inspector** to watch the `convert-event-flush` worker. See [Troubleshooting](troubleshooting).
 
 ## Related pages
 
-- [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl) — disabling tracking interacts with the queue
-- [API Communication & Tracking](https://github.com/convertcom/android-sdk/wiki/api-communication) — the shared batching/queue concept doc
-- [Persistent DataStore](https://github.com/convertcom/android-sdk/wiki/persistent-datastore) — how sticky decisions persist
+- [Tracking Control](TrackingControl) — disabling tracking interacts with the queue
+- [API Communication & Tracking](api-communication) — the shared batching/queue concept doc
+- [Persistent DataStore](persistent-datastore) — how sticky decisions persist

@@ -33,6 +33,6 @@ The default visitor id is a version-4 (random) UUID generated on-device and pers
 
 ## Related pages
 
-- [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl) — turn outbound tracking on or off for consent
-- [Visitor Context & Properties](https://github.com/convertcom/android-sdk/wiki/visitor-context) — the shared visitor-identity concept doc
-- [Segments](https://github.com/convertcom/android-sdk/wiki/segments) — what segments are and how they are reported
+- [Tracking Control](TrackingControl) — turn outbound tracking on or off for consent
+- [Visitor Context & Properties](visitor-context) — the shared visitor-identity concept doc
+- [Segments](segments) — what segments are and how they are reported

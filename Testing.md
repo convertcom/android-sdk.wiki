@@ -35,7 +35,7 @@ val sdk = ConvertSDK.builder(context)
     .build()
 ```
 
-Bucketing, rule evaluation, and sticky persistence still work with tracking disabled — only the network side is silenced. See [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl). For a single call, use the per-call override: `ctx.runExperience("key", enableTracking = false)`.
+Bucketing, rule evaluation, and sticky persistence still work with tracking disabled — only the network side is silenced. See [Tracking Control](TrackingControl). For a single call, use the per-call override: `ctx.runExperience("key", enableTracking = false)`.
 
 ## Run on the JVM with Robolectric
 
@@ -82,7 +82,7 @@ fun rendersTreatment() = runTest {
 }
 ```
 
-Two properties make this test-friendly: it is exact rather than probabilistic, and it is zero-trace — the context writes no tracking events, no sticky decision, and no goal-tracked marks, so a preview test cannot leak state into the next one. Remember `setPreview` is a `suspend` function (hence `runTest`), and that it is one-way for that context's lifetime: build a fresh context per previewed variation rather than trying to un-set it. See [Code Examples](https://github.com/convertcom/android-sdk/wiki/CodeExamples#preview-a-specific-variation).
+Two properties make this test-friendly: it is exact rather than probabilistic, and it is zero-trace — the context writes no tracking events, no sticky decision, and no goal-tracked marks, so a preview test cannot leak state into the next one. Remember `setPreview` is a `suspend` function (hence `runTest`), and that it is one-way for that context's lifetime: build a fresh context per previewed variation rather than trying to un-set it. See [Code Examples](CodeExamples#preview-a-specific-variation).
 
 ## Capturing logs
 
@@ -103,6 +103,6 @@ ConvertSDK.builder(context)
 
 ## Related pages
 
-- [Initialization](https://github.com/convertcom/android-sdk/wiki/Initialization) — direct-data mode and `onReady`
-- [Tracking Control](https://github.com/convertcom/android-sdk/wiki/TrackingControl) — disabling tracking
-- [Troubleshooting](https://github.com/convertcom/android-sdk/wiki/troubleshooting) — diagnosing `null` decisions
+- [Initialization](Initialization) — direct-data mode and `onReady`
+- [Tracking Control](TrackingControl) — disabling tracking
+- [Troubleshooting](troubleshooting) — diagnosing `null` decisions
