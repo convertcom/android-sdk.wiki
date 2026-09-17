@@ -37,7 +37,14 @@ Suppress the event for a specific decision call with `enableTracking = false`:
 ```kotlin
 val variation = ctx.runExperience("homepage-redesign", enableTracking = false)
 ctx.runExperiences(enableTracking = false)
+
+// the feature calls take the same parameter
+val feature = ctx.runFeature("checkout-banner", enableTracking = false)
+ctx.runFeatures(enableTracking = false)
 ```
+
+All four decision entry points take `enableTracking`. `runFeature` and `runFeatures` also take an
+`experienceKeys` filter — see [Code Examples](CodeExamples).
 
 When `enableTracking = false`, bucketing, audience rules, and sticky persistence still run — the visitor is bucketed and the decision is stored. Both *reporting* paths are suppressed together: the outbound network event **and** the in-process `bucketing` event. That is deliberate — an observer should not receive a bucketing signal for a call you explicitly asked to be silent.
 
