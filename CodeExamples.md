@@ -108,7 +108,15 @@ val feature = ctx.runFeature("checkout-v2")
 if (feature?.enabled == true) {
     enableCheckoutV2()
 }
+
+// evaluate silently, and only through the experiences you name
+val quiet = ctx.runFeature("checkout-v2", enableTracking = false)
+val narrowed = ctx.runFeature("checkout-v2", experienceKeys = listOf("checkout-test"))
 ```
+
+`enableTracking = false` suppresses both reporting paths for that call. `experienceKeys` limits which
+experiences the call may bucket at all. An empty list means no filter, not no experiences, and an
+unknown key is skipped rather than raised.
 
 ## Read feature variables
 
@@ -129,7 +137,14 @@ val experimental = feature?.getBoolean("experimental") == true
 
 ```kotlin
 val all = ctx.runFeatures() // every declared feature, evaluated for this visitor
+
+// the same two controls apply
+val quiet = ctx.runFeatures(enableTracking = false)
+val narrowed = ctx.runFeatures(experienceKeys = listOf("checkout-test"))
 ```
+
+Narrowing does not shrink the returned list. A feature that would have been enabled through an
+excluded experience comes back disabled, not missing.
 
 ## Track a conversion
 
