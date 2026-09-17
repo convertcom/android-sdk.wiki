@@ -30,7 +30,7 @@ sdk.onReady(() -> {
 
 ## Run experiences and features
 
-`runExperience`, `runExperiences`, and `trackConversion` carry `@JvmOverloads`, so the default-argument arities are generated for Java — you do not pass the optional parameters unless you need them:
+`runExperience`, `runExperiences`, `runFeature`, `runFeatures` and `trackConversion` carry `@JvmOverloads`, so the default-argument arities are generated for Java — you do not pass the optional parameters unless you need them:
 
 ```java
 // arity-1: enableTracking defaults to true
@@ -167,6 +167,8 @@ PreviewBridge.apply(scope, previewCtx, raw, () -> render(previewCtx.runExperienc
 | `ConvertSDK.builder(ctx)` | `ConvertSDK.builder(ctx)` (`@JvmStatic`) |
 | `sdk.onReady { }` | `sdk.onReady(() -> { })` (`Runnable`) |
 | `ctx.runExperience(key)` | `ctx.runExperience(key)` (`@JvmOverloads`) |
+| `ctx.runFeature(key)` | `ctx.runFeature(key)` (`@JvmOverloads`) |
+| `ctx.runFeature(key, false, keys)` | `ctx.runFeature(key, false, keys)` — `List<String>` |
 | `feature.enabled` | `feature.getEnabled()` |
 | `feature.getString("k")` | `FeatureExtensions.getString(feature, "k")` |
 | `sdk.on(event) { }` | `sdk.on(event, data -> { })` (SAM) |
