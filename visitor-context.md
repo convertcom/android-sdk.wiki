@@ -34,6 +34,8 @@ ctx.setAttributes(mapOf("plan" to "pro"))
 val variation = ctx.runExperience("experience-key")
 ```
 
+> The Android SDK has no per-call attributes object. Targeting input -- visitor and location properties -- is context state, set via `setAttributes` / `setLocationProperties`, and `environment` is a builder option rather than a per-call override. `enableTracking` is a Kotlin parameter on all four entry points, experience and feature alike -- see [Running Experiences](running-experiences) and [Running Features](running-features). `experienceKeys` is feature-scoped: it is a Kotlin parameter on the feature entry points only, described in [Running Features](running-features).
+
 ## Visitor Properties
 
 Visitor properties are key-value pairs used in audience evaluation and segment matching. They can be set at context creation, updated later, or passed inline with any experience/feature call.
