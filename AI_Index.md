@@ -80,6 +80,7 @@ This wiki contains two types of pages:
 | Offline queue | Durable JSON file (`filesDir/convert-sdk/events.json`) claimed atomically via `EventQueue.drain`, dual-locked (in-process `Mutex` + `events.json.lock`), WorkManager exponential-backoff flush, `NetworkObserver` |
 | Bucketing layout | Version-gated in `BucketingLayoutResolver`: `experience.version > 11` runs the anchored layout (`BucketingManager.getBucketForVisitorAnchored`), else the frozen packed cumulative walk. Hash path identical to the JS SDK either way |
 | Mutual exclusion | `bucketed_into_experience_key` resolves through `BucketedExperienceResolver`, keyed by experience **KEY** — Android's `StoreData.bucketing` shape, a deliberate divergence from the JS SDK's numeric-id keying |
+| Feature scoping | `runFeature` / `runFeatures` take `experienceKeys: List<String>?` as a real named parameter, not a key inside an attributes object; there is no `typeCasting` equivalent. Matched on experience **KEY**, never id. `null` or an empty list means every experience, an unknown key is skipped, and a feature excluded by the filter comes back `DISABLED` rather than omitted |
 | Preview | `ConvertContext.setPreview(experienceId, variationId)` — per-context, one-way (no clear API), zero-trace for the whole context |
 | Return types | Kotlin data classes (`Variation`, `Feature`) and enums; variables as `JsonElement` with scalar accessors |
 | Java interop | `@JvmOverloads`, `@JvmStatic`, SAM-convertible `EventCallback fun interface`. `setPreview` needs a Kotlin bridge |
@@ -102,7 +103,8 @@ ConvertSDK
 ConvertContext
   ├── runExperience(key, enableTracking=true): Variation?
   ├── runExperiences(enableTracking=true): List<Variation>
-  ├── runFeature(key): Feature? / runFeatures(): List<Feature>
+  ├── runFeature(key, enableTracking=true, experienceKeys=null): Feature?
+  ├── runFeatures(enableTracking=true, experienceKeys=null): List<Feature>
   ├── trackConversion(goalKey, goalData?, conversionSetting?)
   ├── hasGoal(goalKey): Boolean
   ├── suspend setPreview(experienceId, variationId): ConvertContext
