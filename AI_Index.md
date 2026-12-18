@@ -29,7 +29,7 @@ This wiki contains two types of pages:
 | [Configuration Options](Configuration) | Full builder option reference |
 | [Return Types & Models](ReturnTypes) | Kotlin models (`Variation`, `Feature`), enums (`FeatureStatus`, `GoalDataKey`, `LogLevel`), `PreviewParam`, and feature-variable accessors |
 | [Code Examples](CodeExamples) | Complete Kotlin and Java examples for all SDK methods, including `setPreview` |
-| [Offline Behavior](OfflineBehavior) | On-disk JSON event queue, atomic drain, WorkManager retry, network-aware flush |
+| [Offline Behavior](OfflineBehavior) | On-disk JSON event queue, atomic drain, WorkManager retry, network-aware flush, config-fetch retry |
 | [Tracking Control](TrackingControl) | Consent: SDK-level toggle, per-call override, and zero-trace preview |
 | [Google Play Data Safety](DataSafety) | Data Safety form mapping for SDK-generated data |
 | [Java Interop](JavaInterop) | Using the SDK from Java |
